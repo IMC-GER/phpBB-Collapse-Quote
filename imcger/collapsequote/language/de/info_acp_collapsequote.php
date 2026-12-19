@@ -91,6 +91,6 @@ $lang = array_merge($lang, [
 	'COLLAPSEQUOTE_BUTTON_BG_COLOR_HOVER_DESC'	=> 'Auswahl der Button Grundfarbe beim überfahren mit der Maus. Bei leerem Feld tritt keine Farbänderung ein.',
 
 	// Messages requirement check
-	'IMCGER_REQUIRE_PHPBB'   => 'Diese Erweiterung benötigt eine phpBB Version gleich oder grösser %1$s und kleiner %2$s. Deine Version ist %3$s.',
-	'IMCGER_REQUIRE_PHP'     => 'Diese Erweiterung benötigt eine php Version gleich oder grösser %1$s und kleiner %2$s. Deine Version ist %3$s.',
+	'IMCGER_REQUIRE_PHP'	=> 'Deine php Version ist %1$s. Benötigt wird eine Version %2$s.',
+	'IMCGER_REQUIRE_PHPBB'	=> 'Deine phpBB Version ist %1$s. Benötigt wird eine Version %2$s.',
 ]);

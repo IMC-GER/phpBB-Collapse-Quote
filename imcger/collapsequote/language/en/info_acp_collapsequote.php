@@ -91,6 +91,6 @@ $lang = array_merge($lang, [
 	'COLLAPSEQUOTE_BUTTON_BG_COLOR_HOVER_DESC'	=> 'Selection of the button background colour, when moving the mouse over it. No colour change occurs if the field is empty.',
 
 	// Messages requirement check
-	'IMCGER_REQUIRE_PHPBB'	 => 'This extension requires a phpBB version greater or equal than %1$s and less than %2$s. Your version is %3$s.',
-	'IMCGER_REQUIRE_PHP'	 => 'This extension requires a php version greater or equal than %1$s and less than %2$s. Your version is %3$s.',
+	'IMCGER_REQUIRE_PHP'	=> 'Your php Version is %1$s. Version %2$s is required.',
+	'IMCGER_REQUIRE_PHPBB'	=> 'Your phpBB Version is %1$s. Version %2$s is required.',
 ]);

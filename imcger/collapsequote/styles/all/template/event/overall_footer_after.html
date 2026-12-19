@@ -11,34 +11,30 @@
 {% INCLUDECSS "@imcger_collapsequote/quote.css" %}
 {% INCLUDEJS "@imcger_collapsequote/quote.js" %}
 <script>
-	/**
-	 * @var	imcger	object for pphpBB.
-	 */
+	//	imcger	object for pphpBB.
 	if (typeof imcger != 'object') {
 		var imcger = {};
 	}
 
-	/**
-	 * @var	collapseQuote	object for Collapse Quote.
-	 */
+	// @var	collapseQuote	object for Collapse Quote.
 	imcger.collapseQuote = {
 		// Togglebutton  text
 		buttonUp:	'{{ lang("COLLAPSEQUOTE_LESS")|e("js") }}',
 		buttonDown: '{{ lang("COLLAPSEQUOTE_MORE")|e("js") }}',
 
 		// Max height when quotebox collapse
-		visibleLines: {{ COLLAPSEQUOTE_VISIBLE_LINES|raw }},
+		visibleLines: {{ COLLAPSEQUOTE_VISIBLE_LINES|e("js") }},
 
 		// Display first or last lines if quotebox collapse
-		textTop: {{ COLLAPSEQUOTE_TEXT_TOP|raw }},
+		textTop: {{ COLLAPSEQUOTE_TEXT_TOP|e("js") }},
 
 		// Toggelbutton colors
-		buttonFG: '{% if COLLAPSEQUOTE_BUTTON_FG|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_FG|raw }}{% endif %}',
-		buttonBG: '{% if COLLAPSEQUOTE_BUTTON_BG|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_BG|raw }}{% endif %}',
+		buttonFG: '{% if COLLAPSEQUOTE_BUTTON_FG|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_FG|e("js") }}{% endif %}',
+		buttonBG: '{% if COLLAPSEQUOTE_BUTTON_BG|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_BG|e("js") }}{% endif %}',
 
 		// Toggelbutton colors for hover effect
-		buttonHoverFG: '{% if COLLAPSEQUOTE_BUTTON_FG_HOVER|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_FG_HOVER|raw }}{% endif %}',
-		buttonHoverBG: '{% if COLLAPSEQUOTE_BUTTON_BG_HOVER|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_BG_HOVER|raw }}{% endif %}',
+		buttonHoverFG: '{% if COLLAPSEQUOTE_BUTTON_FG_HOVER|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_FG_HOVER|e("js") }}{% endif %}',
+		buttonHoverBG: '{% if COLLAPSEQUOTE_BUTTON_BG_HOVER|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_BG_HOVER|e("js") }}{% endif %}',
 	};
 </script>
 {% endif %}

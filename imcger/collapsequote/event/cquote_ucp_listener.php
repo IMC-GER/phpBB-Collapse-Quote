@@ -10,72 +10,29 @@
 
 namespace imcger\collapsequote\event;
 
-/**
- * @ignore
- */
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-/**
- * Collapse Quote listener
- */
 class cquote_ucp_listener implements EventSubscriberInterface
 {
-	/** @var config */
-	protected $config;
-
-	/** @var \phpbb\template\template */
-	protected $template;
-
-	/** @var \phpbb\user */
-	protected $user;
-
-	/** @var \phpbb\language\language */
-	protected $language;
-
-	/** @var \phpbb\request\request */
-	protected $request;
-
-	/** @var \phpbb\db\driver\driver_interface */
-	protected $db;
-
 	/**
 	 * Constructor
-	 *
-	 * @param \phpbb\config\config				$config
-	 * @param \phpbb\template\template			$template		Template object
-	 * @param \phpbb\user						$user			User object
-	 * @param \phpbb\language\language			$language		language object
-	 * @param \phpbb\request\request			$request		Request objectt
-	 * @param \phpbb\db\driver\driver_interface $db
-	 *
-	 * @return null
 	 */
 	public function __construct
 	(
-		\phpbb\config\config $config,
-		\phpbb\template\template $template,
-		\phpbb\user $user,
-		\phpbb\language\language $language,
-		\phpbb\request\request $request,
-		\phpbb\db\driver\driver_interface $db
+		protected \phpbb\config\config $config,
+		protected \phpbb\template\template $template,
+		protected \phpbb\user $user,
+		protected \phpbb\language\language $language,
+		protected \phpbb\request\request $request,
+		protected \phpbb\db\driver\driver_interface $db,
 	)
 	{
-		$this->config	= $config;
-		$this->template = $template;
-		$this->user 	= $user;
-		$this->language = $language;
-		$this->request	= $request;
-		$this->db		= $db;
 	}
 
 	/**
 	 * Assign functions defined in this class to event listeners in the core
-	 *
-	 * @return array
-	 * @static
-	 * @access public
 	 */
-	public static function getSubscribedEvents()
+	public static function getSubscribedEvents(): array
 	{
 		return [
 			'core.ucp_display_module_before'	=> 'ucp_display_module_before',
@@ -87,12 +44,8 @@ class cquote_ucp_listener implements EventSubscriberInterface
 
 	/**
 	 * Add collapsequote language file
-	 *
-	 * @param	object		$event	The event object
-	 * @return	null
-	 * @access	public
 	 */
-	public function ucp_display_module_before()
+	public function ucp_display_module_before(): void
 	{
 		// Add language file in UCP
 		$this->language->add_lang('info_acp_collapsequote', 'imcger/collapsequote');
@@ -100,17 +53,13 @@ class cquote_ucp_listener implements EventSubscriberInterface
 
 	/**
 	 * Add UCP edit display options data before they are assigned to the template or submitted
-	 *
-	 * @param	object		$event	The event object
-	 * @return	null
-	 * @access	public
 	 */
-	public function ucp_prefs_get_data($event)
+	public function ucp_prefs_get_data(object $event): void
 	{
 		$event['data'] = array_merge($event['data'], [
-			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', $this->user->data['user_collapsequote_aktive']),
-			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', $this->user->data['user_collapsequote_text_top']),
-			'user_collapsequote_lines'		=> $this->request->variable('user_collapsequote_lines', $this->user->data['user_collapsequote_lines']),
+			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', (bool) $this->user->data['user_collapsequote_aktive']),
+			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', (bool) $this->user->data['user_collapsequote_text_top']),
+			'user_collapsequote_lines'		=> max(2, min(999, $this->request->variable('user_collapsequote_lines', (int) $this->user->data['user_collapsequote_lines']))),
 		]);
 
 		if (!$event['submit'])
@@ -130,12 +79,8 @@ class cquote_ucp_listener implements EventSubscriberInterface
 
 	/**
 	 * Update UCP edit display options data on form submit
-	 *
-	 * @param	object		$event	The event object
-	 * @return	null
-	 * @access	public
 	 */
-	public function ucp_prefs_set_data($event)
+	public function ucp_prefs_set_data(object $event): void
 	{
 		$event['sql_ary'] = array_merge($event['sql_ary'], [
 			'user_collapsequote_aktive'		=> $event['data']['user_collapsequote_aktive'],
@@ -145,13 +90,9 @@ class cquote_ucp_listener implements EventSubscriberInterface
 	}
 
 	/**
-	 * After new user registration, set user parameters to default;
-	 *
-	 * @param	$event
-	 * @return	null
-	 * @access	public
+	 * After new user registration, set user parameters to default
 	 */
-	public function ucp_register_set_data($event)
+	public function ucp_register_set_data(object $event): void
 	{
 		// Read guest account settings as default
 		$sql = 'SELECT user_collapsequote_aktive, user_collapsequote_text_top, user_collapsequote_lines

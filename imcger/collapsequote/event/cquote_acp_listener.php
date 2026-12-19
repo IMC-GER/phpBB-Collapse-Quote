@@ -10,54 +10,26 @@
 
 namespace imcger\collapsequote\event;
 
-/**
- * @ignore
- */
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-/**
- * Collapse Quote listener
- */
 class cquote_acp_listener implements EventSubscriberInterface
 {
-	/** @var \phpbb\template\template */
-	protected $template;
-
-	/** @var \phpbb\language\language */
-	protected $language;
-
-	/** @var \phpbb\request\request */
-	protected $request;
-
 	/**
 	 * Constructor
-	 *
-	 * @param \phpbb\template\template	$template	Template object
-	 * @param \phpbb\language\language	$language	language object
-	 * @param \phpbb\request\request	$request	Request objectt
-	 *
-	 * @return null
 	 */
 	public function __construct
 	(
-		\phpbb\template\template $template,
-		\phpbb\language\language $language,
-		\phpbb\request\request $request
+		protected \phpbb\template\template $template,
+		protected \phpbb\language\language $language,
+		protected \phpbb\request\request $request,
 	)
 	{
-		$this->template = $template;
-		$this->language = $language;
-		$this->request	= $request;
 	}
 
 	/**
 	 * Assign functions defined in this class to event listeners in the core
-	 *
-	 * @return array
-	 * @static
-	 * @access public
 	 */
-	public static function getSubscribedEvents()
+	public static function getSubscribedEvents(): array
 	{
 		return [
 			'core.acp_users_prefs_modify_data'			=> 'acp_users_prefs_modify_data',
@@ -69,28 +41,20 @@ class cquote_acp_listener implements EventSubscriberInterface
 	/**
 	 * Add collapsequote language file
 	 * Modify users preferences data
-	 *
-	 * @param	object		$event	The event object
-	 * @return	null
-	 * @access	public
 	 */
-	public function acp_users_prefs_modify_data($event)
+	public function acp_users_prefs_modify_data(object $event): void
 	{
 		$event['user_row'] = array_merge($event['user_row'], [
-			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', $event['user_row']['user_collapsequote_aktive']),
-			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', $event['user_row']['user_collapsequote_text_top']),
-			'user_collapsequote_lines'		=> $this->request->variable('user_collapsequote_lines', $event['user_row']['user_collapsequote_lines']),
+			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', (bool) $this->user->data['user_collapsequote_aktive']),
+			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', (bool) $this->user->data['user_collapsequote_text_top']),
+			'user_collapsequote_lines'		=> max(2, min(999, $this->request->variable('user_collapsequote_lines', (int) $this->user->data['user_collapsequote_lines']))),
 		]);
 	}
 
 	/**
 	 * Modify SQL query before users preferences are updated
-	 *
-	 * @param	object		$event	The event object
-	 * @return	null
-	 * @access	public
 	 */
-	public function acp_users_prefs_modify_sql($event)
+	public function acp_users_prefs_modify_sql(object $event): void
 	{
 		$event['sql_ary'] = array_merge($event['sql_ary'], [
 			'user_collapsequote_aktive'		=> $event['user_row']['user_collapsequote_aktive'],
@@ -101,12 +65,8 @@ class cquote_acp_listener implements EventSubscriberInterface
 
 	/**
 	 * Modify users preferences data before assigning it to the template
-	 *
-	 * @param	object		$event	The event object
-	 * @return	null
-	 * @access	public
 	 */
-	public function acp_users_prefs_modify_template_data($event)
+	public function acp_users_prefs_modify_template_data(object $event): void
 	{
 		$event['user_prefs_data'] = array_merge($event['user_prefs_data'], [
 			'TOGGLECTRL_CQ'						=> 'radio',

@@ -10,60 +10,27 @@
 
 namespace imcger\collapsequote\event;
 
-/**
- * @ignore
- */
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-/**
- * Collapse Quote listener
- */
 class cquote_main_listener implements EventSubscriberInterface
 {
-	/** @var \phpbb\config\config */
-	protected $config;
-
-	/** @var \phpbb\template\template */
-	protected $template;
-
-	/** @var \phpbb\language\language */
-	protected $language;
-
-	/** @var \phpbb\user */
-	protected $user;
-
 	/**
 	 * Constructor
-	 *
-	 * @param \phpbb\config\config			$config
-	 * @param \phpbb\template\template		$template	Template object
-	 * @param \phpbb\language\language		$language	language object
-	 * @param \phpbb\user					$user		User object
-	 *
-	 * @return null
 	 */
 	public function __construct
 	(
-		\phpbb\config\config $config,
-		\phpbb\template\template $template,
-		\phpbb\language\language $language,
-		\phpbb\user $user
+		protected \phpbb\config\config $config,
+		protected \phpbb\template\template $template,
+		protected \phpbb\language\language $language,
+		protected \phpbb\user $user,
 	)
 	{
-		$this->config   = $config;
-		$this->template = $template;
-		$this->language = $language;
-		$this->user 	= $user;
 	}
 
 	/**
 	 * Assign functions defined in this class to event listeners in the core
-	 *
-	 * @return array
-	 * @static
-	 * @access public
 	 */
-	public static function getSubscribedEvents()
+	public static function getSubscribedEvents(): array
 	{
 		return [
 			'core.viewtopic_assign_template_vars_before' => 'viewtopic_assign_template_vars', // topics
@@ -76,12 +43,8 @@ class cquote_main_listener implements EventSubscriberInterface
 	/**
 	 * Add collapsequote language file
 	 * Set template variables
-	 *
-	 * @param	null
-	 * @return	null
-	 * @access	public
 	 */
-	public function viewtopic_assign_template_vars()
+	public function viewtopic_assign_template_vars(): void
 	{
 		// Add language file
 		$this->language->add_lang('collapsequote_lang','imcger/collapsequote');
@@ -100,12 +63,8 @@ class cquote_main_listener implements EventSubscriberInterface
 	/**
 	 * Extends the s9e TextFormatter template for the QUOTE template.
 	 * templates.
-	 *
-	 * @param	object		$event	The event object
-	 * @return	null
-	 * @access	public
 	 */
-	public function configure_textformatter($event)
+	public function configure_textformatter(object $event): void
 	{
 		/** @var \s9e\TextFormatter\Configurator $configurator */
 		$configurator = $event['configurator'];

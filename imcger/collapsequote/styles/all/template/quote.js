@@ -130,7 +130,7 @@ class imcgerQuoteBox {
 				quoteShadow.style.backgroundImage = 'linear-gradient(' + imcgerQuoteBox.ColorToRGBA(imcgerQuoteBox.styleData.bgColor, 0) + ',' + imcgerQuoteBox.ColorToRGBA(imcgerQuoteBox.styleData.bgColor, 0.8) + ' 70%,' + imcgerQuoteBox.ColorToRGBA(imcgerQuoteBox.styleData.bgColor, 1) + ')';
 				quoteShadow.style.height  = imcgerQuoteBox.styleData.shadowHeigth + 'px';
 				quoteShadow.style.bottom  = imcgerQuoteBox.styleData.lineHeight + 'px';
-				quoteShadow.style.display = 'block';
+				quoteShadow.style.opacity = 1;
 			} else {
 				// Add properties to the shadow on the top of quotebox
 				let citeElem = quoteElement.querySelector('blockquote cite');
@@ -141,7 +141,7 @@ class imcgerQuoteBox {
 				quoteShadow.style.backgroundImage = 'linear-gradient(' + imcgerQuoteBox.ColorToRGBA(imcgerQuoteBox.styleData.bgColor, 1) + ' 20%,' + imcgerQuoteBox.ColorToRGBA(imcgerQuoteBox.styleData.bgColor, 0.8) + ' 50%,' + imcgerQuoteBox.ColorToRGBA(imcgerQuoteBox.styleData.bgColor, 0) + ')';
 				quoteShadow.style.height  = imcgerQuoteBox.styleData.shadowHeigthTop + 'px';
 				quoteShadow.style.top	  = '-' + (imcgerQuoteBox.styleData.lineHeight + imcgerQuoteBox.styleData.paddingTop) + 'px';
-				quoteShadow.style.display = 'block';
+				quoteShadow.style.opacity = 1;
 
 				// End of the quotetext display in the viewport
 				quoteText.style.position = 'absolute';
@@ -181,9 +181,9 @@ class imcgerQuoteBox {
 					quoteShadow	 = quoteBox.lastChild;
 
 				// Collapse the quotebox
-				if (quoteShadow.style.display == 'none') {
+				if (quoteShadow.style.opacity == '0') {
 					quoteBox.style.height	  = imcgerQuoteBox.styleData.maxQuoteHeigth + 'px';
-					quoteShadow.style.display = 'block';
+					quoteShadow.style.opacity = '1';
 					quoteButton.innerHTML	  = imcgerQuoteBox.property.buttonDown;
 
 					// If the upper part of the quote box is outside the viewport scroll it to position 0
@@ -195,7 +195,7 @@ class imcgerQuoteBox {
 				// Expand the quotebox
 				else {
 					quoteBox.style.height = quoteTextBox.offsetHeight + 'px'; // This way is importent for the animation (CSS transition)
-					setTimeout(function() { quoteShadow.style.display = 'none'; }, 500);
+					setTimeout(function() { quoteShadow.style.opacity = '0'; }, 500);
 					quoteButton.innerHTML = imcgerQuoteBox.property.buttonUp;
 				}
 			});

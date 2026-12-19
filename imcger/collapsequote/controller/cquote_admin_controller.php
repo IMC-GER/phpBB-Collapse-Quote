@@ -12,69 +12,29 @@ namespace imcger\collapsequote\controller;
 
 class cquote_admin_controller
 {
-	/** @var config */
-	protected $config;
-
-	/** @var template */
-	protected $template;
-
-	/** @var language */
-	protected $language;
-
-	/** @var request */
-	protected $request;
-
-	/** @var \phpbb\user */
-	protected $user;
-
-	/** @var \phpbb\db\driver\driver_interface */
-	protected $db;
-
-	/** @var \phpbb\extension\manager */
-	protected $ext_manager;
-
-	/** @var string Custom form action */
-	protected $u_action;
+	/** Custom form action */
+	protected string $u_action;
 
 	/**
 	 * Constructor
-	 *
-	 * @param \phpbb\config\config				$config
-	 * @param \phpbb\template\template			$template
-	 * @param \phpbb\language\language			$language
-	 * @param \phpbb\request\request			$request
-	 * @param \phpbb\user						$user
-	 * @param \phpbb\db\driver\driver_interface $db
-	 * @param \phpbb\extension\manager			$ext_manager
-	 *
 	 */
 	public function __construct
 	(
-		\phpbb\config\config $config,
-		\phpbb\template\template $template,
-		\phpbb\language\language $language,
-		\phpbb\request\request $request,
-		\phpbb\user $user,
-		\phpbb\db\driver\driver_interface $db,
-		\phpbb\extension\manager $ext_manager
+		protected \phpbb\config\config $config,
+		protected \phpbb\template\template $template,
+		protected \phpbb\language\language $language,
+		protected \phpbb\request\request $request,
+		protected \phpbb\user $user,
+		protected \phpbb\db\driver\driver_interface $db,
+		protected \phpbb\extension\manager $ext_manager,
 	)
 	{
-		$this->config		= $config;
-		$this->template		= $template;
-		$this->language		= $language;
-		$this->request		= $request;
-		$this->user 		= $user;
-		$this->db			= $db;
-		$this->ext_manager	= $ext_manager;
 	}
 
 	/**
 	 * Display the options a user can configure for this extension
-	 *
-	 * @return null
-	 * @access public
 	 */
-	public function display_options()
+	public function display_options(): void
 	{
 		add_form_key('imcger/collapsequote');
 
@@ -86,7 +46,7 @@ class cquote_admin_controller
 				trigger_error($this->language->lang('FORM_INVALID') . adm_back_link($this->u_action), E_USER_WARNING);
 			}
 
-			$overwrite_userset = $this->request->variable('imcger_collapsequote_overwrite_userset', 0);
+			$overwrite_userset = $this->request->variable('imcger_collapsequote_overwrite_userset', false);
 
 			$this->set_vars_config();
 			$this->set_vars_userset($overwrite_userset);
@@ -100,19 +60,16 @@ class cquote_admin_controller
 
 	/**
 	 * Set template variables
-	 *
-	 * @return null
-	 * @access protected
 	 */
-	protected function set_template_vars()
+	protected function set_template_vars(): void
 	{
 		// Read guest account settings as default
 		$sql = 'SELECT user_collapsequote_aktive, user_collapsequote_text_top, user_collapsequote_lines
 				FROM ' . USERS_TABLE . '
 				WHERE user_id = ' . ANONYMOUS;
 
-		$result	= $this->db->sql_query_limit($sql, 1);
-		$user_data = $this->db->sql_fetchrow($result);
+		$result		= $this->db->sql_query_limit($sql, 1);
+		$user_data	= $this->db->sql_fetchrow($result);
 		$this->db->sql_freeresult($result);
 
 		$metadata_manager = $this->ext_manager->create_extension_metadata_manager('imcger/collapsequote');
@@ -140,51 +97,48 @@ class cquote_admin_controller
 
 	/**
 	 * Store the variable to config
-	 *
-	 * @return null
-	 * @access protected
 	 */
-	protected function set_vars_config()
+	protected function set_vars_config(): void
 	{
-		$this->config->set('imcger_collapsequote_button_bg', $this->request->variable('imcger_collapsequote_button_bg', ''));
-		$this->config->set('imcger_collapsequote_button_fg', $this->request->variable('imcger_collapsequote_button_fg', ''));
-		$this->config->set('imcger_collapsequote_button_bg_hover', $this->request->variable('imcger_collapsequote_button_bg_hover', ''));
-		$this->config->set('imcger_collapsequote_button_fg_hover', $this->request->variable('imcger_collapsequote_button_fg_hover', ''));
+		$vars_ary = [
+			'imcger_collapsequote_button_bg',
+			'imcger_collapsequote_button_fg',
+			'imcger_collapsequote_button_bg_hover',
+			'imcger_collapsequote_button_fg_hover',
+		];
+
+		foreach ($vars_ary as $var)
+		{
+			$colour = $this->request->variable($var, '');
+
+			$this->config->set($var, (ctype_alnum($colour) ? $colour : ''));
+		}
 	}
 
 	/**
 	 * Overwrite settings for all user
-	 *
-	 * @param  bool		$all_user	Store data to all user
-	 *
-	 * @return null
-	 * @access protected
 	 */
-	protected function set_vars_userset($all_user)
+	protected function set_vars_userset(bool $all_user): void
 	{
-		$sql_ary = [
-			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', 1),
-			'user_collapsequote_lines'		=> $this->request->variable('user_collapsequote_lines', 4),
-			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', 1),
+		$sql_var_ary = [
+			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', true),
+			'user_collapsequote_lines'		=> max(2, min(999, $this->request->variable('user_collapsequote_lines', 4))),
+			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', true),
 		];
 
 		$sql_where = $all_user ? '' : ' WHERE user_id = ' . ANONYMOUS;
 
 		// Upate user settings whith default data
 		$sql = 'UPDATE ' . USERS_TABLE . '
-				SET ' . $this->db->sql_build_array('UPDATE', $sql_ary) . $sql_where;
+				SET ' . $this->db->sql_build_array('UPDATE', $sql_var_ary) . $sql_where;
 
 		$this->db->sql_query($sql);
 	}
 
 	/**
 	 * Set page url
-	 *
-	 * @param string $u_action Custom form action
-	 * @return null
-	 * @access public
 	 */
-	public function set_page_url($u_action)
+	public function set_page_url(string $u_action): void
 	{
 		$this->u_action = $u_action;
 	}
