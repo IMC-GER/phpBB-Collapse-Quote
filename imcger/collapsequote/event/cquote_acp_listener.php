@@ -45,9 +45,9 @@ class cquote_acp_listener implements EventSubscriberInterface
 	public function acp_users_prefs_modify_data(object $event): void
 	{
 		$event['user_row'] = array_merge($event['user_row'], [
-			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', (bool) $this->user->data['user_collapsequote_aktive']),
-			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', (bool) $this->user->data['user_collapsequote_text_top']),
-			'user_collapsequote_lines'		=> max(2, min(999, $this->request->variable('user_collapsequote_lines', (int) $this->user->data['user_collapsequote_lines']))),
+			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', (bool) $event['user_row']['user_collapsequote_aktive']),
+			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', (bool) $event['user_row']['user_collapsequote_text_top']),
+			'user_collapsequote_lines'		=> max(2, min(999, $this->request->variable('user_collapsequote_lines', (int) $event['user_row']['user_collapsequote_lines']))),
 		]);
 	}
 

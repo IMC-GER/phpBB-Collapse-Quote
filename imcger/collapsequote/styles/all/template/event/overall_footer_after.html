@@ -11,12 +11,12 @@
 {% INCLUDECSS "@imcger_collapsequote/quote.css" %}
 {% INCLUDEJS "@imcger_collapsequote/quote.js" %}
 <script>
-	//	imcger	object for pphpBB.
+	//	imcger object for pphpBB.
 	if (typeof imcger != 'object') {
 		var imcger = {};
 	}
 
-	// @var	collapseQuote	object for Collapse Quote.
+	// collapseQuote object for Collapse Quote.
 	imcger.collapseQuote = {
 		// Togglebutton  text
 		buttonUp:	'{{ lang("COLLAPSEQUOTE_LESS")|e("js") }}',
@@ -29,12 +29,12 @@
 		textTop: {{ COLLAPSEQUOTE_TEXT_TOP|e("js") }},
 
 		// Toggelbutton colors
-		buttonFG: '{% if COLLAPSEQUOTE_BUTTON_FG|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_FG|e("js") }}{% endif %}',
-		buttonBG: '{% if COLLAPSEQUOTE_BUTTON_BG|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_BG|e("js") }}{% endif %}',
+		buttonFG: '{{ COLLAPSEQUOTE_BUTTON_FG|length > 3 ? ('#' ~ COLLAPSEQUOTE_BUTTON_FG|e("js")) }}',
+		buttonBG: '{{ COLLAPSEQUOTE_BUTTON_BG|length > 3 ? ('#' ~ COLLAPSEQUOTE_BUTTON_BG|e("js")) }}',
 
 		// Toggelbutton colors for hover effect
-		buttonHoverFG: '{% if COLLAPSEQUOTE_BUTTON_FG_HOVER|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_FG_HOVER|e("js") }}{% endif %}',
-		buttonHoverBG: '{% if COLLAPSEQUOTE_BUTTON_BG_HOVER|length > 3 %}#{{ COLLAPSEQUOTE_BUTTON_BG_HOVER|e("js") }}{% endif %}',
+		buttonHoverFG: '{{ COLLAPSEQUOTE_BUTTON_FG_HOVER|length > 3 ? ('#' ~ COLLAPSEQUOTE_BUTTON_FG_HOVER|e("js")) }}',
+		buttonHoverBG: '{{ COLLAPSEQUOTE_BUTTON_BG_HOVER|length > 3 ? ('#' ~ COLLAPSEQUOTE_BUTTON_BG_HOVER|e("js")) }}',
 	};
 </script>
 {% endif %}

@@ -1,11 +1,13 @@
 ## Changelog
 
-### v1.5.0 (19-12-2026) 
+### v1.5.0 (20-12-2026) 
 - Added: Animated the shadow in the quote box.
-- Added: Class for the requirement check with data from the `composer.json`
+- Added: Class for the requirement check with data from the `composer.json`.
 - Changed: All class declarations have been changed to use constructor property promotion.
 - Changed: All JS-vars in TWIG escaped.
 - Changed: All imported variables have been checked for plausibility.
+- Changed: Use ternary operator in TWIG.
+- Changed: PHP min. version to 8.0.
 
 ### v1.4.2 (09-01-2026) 
 - Fixed Nested quotes when using Text alignment as 'Show last lines' sometimes show the usernames overlapping
