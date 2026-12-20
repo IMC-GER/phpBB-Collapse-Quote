@@ -121,7 +121,7 @@ class cquote_admin_controller
 	protected function set_vars_userset(bool $all_user): void
 	{
 		$sql_var_ary = [
-			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', true),
+			'user_collapsequote_aktive'		=> $this->request->variable('user_collapsequote_aktive', false),
 			'user_collapsequote_lines'		=> max(2, min(999, $this->request->variable('user_collapsequote_lines', 4))),
 			'user_collapsequote_text_top'	=> $this->request->variable('user_collapsequote_text_top', true),
 		];

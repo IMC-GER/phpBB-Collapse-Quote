@@ -45,7 +45,7 @@ $lang = array_merge($lang, [
 
 	// Language pack author
 	'COLLAPSEQUOTE_LANG_DESC'				=> 'Deutsch (Du)',
-	'COLLAPSEQUOTE_LANG_EXT_VER' 			=> '1.4.0',
+	'COLLAPSEQUOTE_LANG_EXT_VER' 			=> '1.5.0',
 	'COLLAPSEQUOTE_LANG_AUTHOR' 			=> 'IMC-Ger',
 
 	// Message text

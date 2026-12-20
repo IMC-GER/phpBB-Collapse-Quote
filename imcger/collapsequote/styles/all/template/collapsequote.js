@@ -182,9 +182,10 @@ class imcgerQuoteBox {
 
 				// Collapse the quotebox
 				if (quoteShadow.style.opacity == '0') {
-					quoteBox.style.height	  = imcgerQuoteBox.styleData.maxQuoteHeigth + 'px';
-					quoteShadow.style.opacity = '1';
-					quoteButton.innerHTML	  = imcgerQuoteBox.property.buttonDown;
+					quoteBox.style.height		 = imcgerQuoteBox.styleData.maxQuoteHeigth + 'px';
+					quoteShadow.style.opacity	 = '1';
+					quoteShadow.style.transition = 'none';
+					quoteButton.innerHTML		 = imcgerQuoteBox.property.buttonDown;
 
 					// If the upper part of the quote box is outside the viewport scroll it to position 0
 					if (quoteBoxRect.top < 0) {
@@ -195,6 +196,7 @@ class imcgerQuoteBox {
 				// Expand the quotebox
 				else {
 					quoteBox.style.height = quoteTextBox.offsetHeight + 'px'; // This way is importent for the animation (CSS transition)
+					quoteShadow.style.transition = 'opacity 1s';
 					setTimeout(function() { quoteShadow.style.opacity = '0'; }, 500);
 					quoteButton.innerHTML = imcgerQuoteBox.property.buttonUp;
 				}
@@ -206,11 +208,7 @@ class imcgerQuoteBox {
 /* List of <blockquote> elements whose immediate parent is a <div> with class "content".
    Here by the nested blockquote elements are not listed. */
 imcger.collapseQuote.bqElements = document.querySelectorAll('div.content > blockquote');
-imcger.collapseQuote.box = [];
-imcger.collapseQuote.i = 0;
-
 
 for (let bqElement of imcger.collapseQuote.bqElements) {
-	imcger.collapseQuote.box[imcger.collapseQuote.i] = new imcgerQuoteBox(bqElement);
-	imcger.collapseQuote.i++;
+	new imcgerQuoteBox(bqElement);
 }

@@ -8,6 +8,8 @@
 - Changed: All imported variables have been checked for plausibility.
 - Changed: Use ternary operator in TWIG.
 - Changed: PHP min. version to 8.0.
+- Changed: Moved `quote.css` in theme folder.
+- Changed: CSS, JS and Twig macro files have been renamed.
 
 ### v1.4.2 (09-01-2026) 
 - Fixed Nested quotes when using Text alignment as 'Show last lines' sometimes show the usernames overlapping
