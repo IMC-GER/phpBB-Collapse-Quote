@@ -1,6 +1,6 @@
 ## Changelog
 
-### v1.5.0 (20-12-2026) 
+### v1.5.0 (22-12-2026) 
 - Added: Animated the shadow in the quote box.
 - Added: Class for the requirement check with data from the `composer.json`.
 - Changed: All class declarations have been changed to use constructor property promotion.
